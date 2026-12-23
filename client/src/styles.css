@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.app { max-width: 760px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { margin: 0; font-size: 1.4rem; }
+.settings { display: flex; flex-wrap: wrap; gap: 24px; }
+.settings label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.chat { flex: 1; overflow-y: auto; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.empty { margin: auto; color: #6b7280; }
+.bubble { max-width: 85%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.user { align-self: flex-end; background: #2563eb; color: #fff; }
+.assistant { align-self: flex-start; background: #e5e7eb; }
+.error { margin: 0; color: #b91c1c; }
+form { display: flex; gap: 8px; }
+form input { flex: 1; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+button, select { padding: 8px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; cursor: pointer; }
+button[type="submit"] { background: #2563eb; color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
