@@ -3,16 +3,26 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color
 .app { max-width: 760px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 header { display: flex; justify-content: space-between; align-items: center; }
 h1 { margin: 0; font-size: 1.4rem; }
-.settings { display: flex; flex-wrap: wrap; gap: 24px; }
+.settings { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .settings label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.settings label.toggle { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
 .chat { flex: 1; overflow-y: auto; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .empty { margin: auto; color: #6b7280; }
 .bubble { max-width: 85%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 .user { align-self: flex-end; background: #2563eb; color: #fff; }
 .assistant { align-self: flex-start; background: #e5e7eb; }
+.bubble-actions { margin-top: 8px; display: flex; }
+.speak-btn { padding: 3px 10px; font-size: .8rem; border-color: #cbd5e1; color: #374151; background: #f9fafb; }
+.speak-btn.speaking { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
 .error { margin: 0; color: #b91c1c; }
 form { display: flex; gap: 8px; }
 form input { flex: 1; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
 button, select { padding: 8px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; cursor: pointer; }
 button[type="submit"] { background: #2563eb; color: #fff; }
+.mic-btn { white-space: nowrap; }
+.mic-btn.listening { background: #fee2e2; border-color: #dc2626; color: #b91c1c; animation: pulse 1.2s ease-in-out infinite; }
 button:disabled { opacity: .5; cursor: default; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .6; }
+}
