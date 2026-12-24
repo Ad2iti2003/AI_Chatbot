@@ -1,25 +1,40 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
-.app { max-width: 760px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.app { max-width: 820px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.app.dragging .chat { outline: 2px dashed #2563eb; background: #eff6ff; }
 header { display: flex; justify-content: space-between; align-items: center; }
 h1 { margin: 0; font-size: 1.4rem; }
 .settings { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .settings label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
 .settings label.toggle { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
 .chat { flex: 1; overflow-y: auto; background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.empty { margin: auto; color: #6b7280; }
+.empty { margin: auto; color: #6b7280; text-align: center; max-width: 440px; line-height: 1.5; }
 .bubble { max-width: 85%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 .user { align-self: flex-end; background: #2563eb; color: #fff; }
 .assistant { align-self: flex-start; background: #e5e7eb; }
-.bubble-actions { margin-top: 8px; display: flex; }
-.speak-btn { padding: 3px 10px; font-size: .8rem; border-color: #cbd5e1; color: #374151; background: #f9fafb; }
+.bubble-img { display: block; max-width: 100%; max-height: 360px; border-radius: 8px; margin-bottom: 6px; object-fit: contain; }
+.generated-wrap .bubble-img { margin-bottom: 8px; background: #fff; }
+.bubble-actions { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.img-caption { font-size: .85rem; color: #374151; }
+.speak-btn, .download-btn { padding: 3px 10px; font-size: .8rem; border: 1px solid #cbd5e1; border-radius: 6px; color: #374151; background: #f9fafb; text-decoration: none; }
 .speak-btn.speaking { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
-.error { margin: 0; color: #b91c1c; }
-form { display: flex; gap: 8px; }
-form input { flex: 1; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
-button, select { padding: 8px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; cursor: pointer; }
-button[type="submit"] { background: #2563eb; color: #fff; }
-.mic-btn { white-space: nowrap; }
+.attachments { display: flex; flex-direction: column; gap: 8px; }
+.attachment-card { background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+.attachment-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.thumb { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.attachment-name { font-size: .9rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachment-meta { font-size: .8rem; color: #6b7280; white-space: nowrap; }
+.chip-close { margin-left: auto; padding: 0 8px; line-height: 1.5; border: none; background: transparent; color: #6b7280; font-size: 1.2rem; }
+.chip-close:hover { color: #111827; }
+.quick-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick-btn { padding: 4px 10px; font-size: .82rem; border-radius: 999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.quick-btn:hover:not(:disabled) { background: #dbeafe; }
+.error { margin: 0; color: #b91c1c; font-size: .92rem; }
+form { display: flex; gap: 8px; flex-wrap: wrap; }
+form input { flex: 1; min-width: 180px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+button, select { padding: 8px 14px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+button[type="submit"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+.image-btn { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
 .mic-btn.listening { background: #fee2e2; border-color: #dc2626; color: #b91c1c; animation: pulse 1.2s ease-in-out infinite; }
 button:disabled { opacity: .5; cursor: default; }
 @keyframes pulse {
