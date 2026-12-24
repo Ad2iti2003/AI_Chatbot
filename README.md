@@ -14,7 +14,7 @@ slider, multi-turn memory, a Stop button and error handling.
 React -> POST /api/chat -> Express (adds system prompt) -> LLM API
 The answer streams back the same way.
 
-## Concepts (revise these for interviews)
+## Concepts 
 - **LLM:** a model that generates text by predicting the next token.
 - **Prompt engineering:** writing instructions that shape the output. See `server/prompts.js`.
 - **API integration:** the backend calls the LLM so the API key never reaches the browser.
