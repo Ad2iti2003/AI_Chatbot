@@ -26,3 +26,5 @@ The answer streams back the same way.
 ## Limitations
 Chats are lost on refresh, and there is no login or per-user rate limit.
 Add these before making it public.
+
+live demo - https://echo-mind-chatbot-kappa.vercel.app/
